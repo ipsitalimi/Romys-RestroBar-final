@@ -1,17 +1,40 @@
-import Reveal from "@/components/site/Reveal";
-import Course01 from "./Course01";
-import Course02 from "./Course02";
-import Course03 from "./Course03";
-import Course04 from "./Course04";
-import Course05 from "./Course05";
-
-const LAYOUTS = [Course01, Course02, Course03, Course04, Course05];
+import { motion, useReducedMotion } from "framer-motion";
+import Photo from "../Photo";
 
 export default function CourseEntry({ course, index }) {
-  const Layout = LAYOUTS[index] ?? Course01;
+  const reduce = useReducedMotion();
+
   return (
-    <Reveal>
-      <Layout course={course} />
-    </Reveal>
+    <motion.article
+      className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 border-b border-[#183B27]/15 py-6 sm:grid-cols-[5rem_minmax(0,0.85fr)_minmax(0,1.15fr)] sm:items-center sm:gap-x-6 sm:py-8"
+      initial={reduce ? false : { opacity: 0, y: 22 }}
+      whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-10%" }}
+      transition={{ duration: 0.75, delay: index * 0.035, ease: [0.16, 1, 0.3, 1] }}
+    >
+      <span className="row-span-2 font-display text-[2.7rem] font-light leading-none tabular-nums text-[#D99CAF] sm:row-span-1 sm:text-[3.4rem]">
+        {course.n}
+      </span>
+
+      <div className="self-center">
+        <p className="text-[8px] uppercase tracking-[0.3em] text-[#183B27]/50">
+          {course.label}
+        </p>
+        <h3 className="mt-2 font-display text-[clamp(1.35rem,5.8vw,2.15rem)] font-normal leading-[1.06] tracking-[-0.025em] text-[#183B27]">
+          {course.name}
+        </h3>
+        <p className="mt-2 max-w-[34ch] text-[12px] leading-[1.6] text-[#183B27]/70">
+          {course.desc}
+        </p>
+      </div>
+
+      <div className="col-span-2 sm:col-span-1">
+        <Photo
+          src={course.src}
+          alt={course.alt}
+          className="ml-auto aspect-[5/3] w-[88%] sm:w-full"
+        />
+      </div>
+    </motion.article>
   );
 }
