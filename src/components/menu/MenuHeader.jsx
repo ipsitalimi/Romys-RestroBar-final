@@ -1,5 +1,6 @@
 import Reveal from "@/components/site/Reveal";
 import { Image } from "@/components/ui/image";
+import { PHOTOS } from "@/lib/photos";
 
 export default function MenuHeader() {
   return (
@@ -31,7 +32,7 @@ export default function MenuHeader() {
         <Reveal delay={0.18} className="mt-7 lg:mt-9">
           <div className="ml-auto w-full max-w-[760px] lg:w-[68%]">
             <Image
-              src="/images/romys-17-menu-and-evening-specials.png"
+              src={PHOTOS.menuSpecials}
               alt="Romy's vintage menu and handwritten evening specials beside a pink cocktail and candlelight"
               fittingType="fit"
               originWidth={1408}
