@@ -28,7 +28,7 @@ export default function DrinkEntry({ drink, index }) {
         <Photo src={drink.src} alt={drink.alt} className={layout.frame} />
         <span
           className={cn(
-            "font-hand absolute w-[40%] text-[16px] leading-[1.35] text-[#183B27]/65",
+            "absolute w-[40%] text-[13px] italic leading-[1.35] text-[#183B27]/65",
             layout.note
           )}
         >
@@ -39,7 +39,7 @@ export default function DrinkEntry({ drink, index }) {
         <h3 className="font-display text-[clamp(1.5rem,6.4vw,2rem)] font-light leading-none tracking-[-0.02em] text-[#183B27]">
           {drink.name}
         </h3>
-        <p className="mt-2 text-[12.5px] leading-[1.8] text-[#183B27]/65">{drink.desc}</p>
+        <p className="mt-2 text-[12.5px] leading-[1.6] text-[#183B27]/65">{drink.desc}</p>
       </div>
     </article>
   );
