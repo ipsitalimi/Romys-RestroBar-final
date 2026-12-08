@@ -1,5 +1,4 @@
 import { Image } from "@/components/ui/image";
-import { PHOTOS } from "@/lib/photos";
 
 export default function Course05({ course }) {
   return (
@@ -18,7 +17,7 @@ export default function Course05({ course }) {
       </p>
       <div className="mx-auto mt-6 w-full max-w-[620px]">
         <Image
-          src={PHOTOS.dessertCoffee}
+          src={course.src}
           alt="A tiramisu-style dessert, pistachio ice cream and espresso on vintage floral china, framed in ivory"
           fittingType="fit"
           originWidth={1408}
