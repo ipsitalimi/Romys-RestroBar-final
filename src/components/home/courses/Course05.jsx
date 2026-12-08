@@ -1,4 +1,4 @@
-import { Image } from "@/components/ui/image";
+import Photo from "../Photo";
 
 export default function Course05({ course }) {
   return (
@@ -16,13 +16,10 @@ export default function Course05({ course }) {
         {course.desc}
       </p>
       <div className="mx-auto mt-6 w-full max-w-[620px]">
-        <Image
+        <Photo
           src={course.src}
-          alt="A tiramisu-style dessert, pistachio ice cream and espresso on vintage floral china, framed in ivory"
-          fittingType="fit"
-          originWidth={1408}
-          originHeight={1024}
-          className="block h-auto w-full"
+          alt={course.alt}
+          className="aspect-[4/3] w-full"
         />
       </div>
     </article>
