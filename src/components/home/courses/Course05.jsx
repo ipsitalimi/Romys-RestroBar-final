@@ -1,4 +1,4 @@
-import Photo from "../Photo";
+import { Image } from "@/components/ui/image";
 
 export default function Course05({ course }) {
   return (
@@ -15,11 +15,16 @@ export default function Course05({ course }) {
       <p className="mx-auto mt-2.5 max-w-[28ch] text-[13px] leading-[1.85] text-[#183B27]/70">
         {course.desc}
       </p>
-      <Photo
-        src={course.src}
-        alt={course.alt}
-        className="mx-auto mt-6 aspect-[4/5] w-[62%] lg:w-[30%]"
-      />
+      <div className="mx-auto mt-6 w-full max-w-[620px]">
+        <Image
+          src="/images/romys-16-dessert-and-coffee.png"
+          alt="A tiramisu-style dessert, pistachio ice cream and espresso on vintage floral china, framed in ivory"
+          fittingType="fit"
+          originWidth={1408}
+          originHeight={1024}
+          className="block h-auto w-full"
+        />
+      </div>
     </article>
   );
 }
