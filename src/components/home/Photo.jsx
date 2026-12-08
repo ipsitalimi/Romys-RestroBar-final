@@ -2,18 +2,18 @@ import { Image } from "@/components/ui/image";
 import { cn } from "@/lib/utils";
 
 /**
- * An editorial photograph, cropped to the box it is given.
+ * A complete editorial photograph asset. The generated images already contain
+ * their own fine ivory Victorian frame, so always contain the full artwork:
+ * never crop, stretch, or cover the frame.
  */
-export default function Photo({ src, alt, className, focalPointX, focalPointY }) {
+export default function Photo({ src, alt, className }) {
   return (
-    <div className={cn("relative overflow-hidden bg-[#183B27]/5", className)}>
+    <div className={cn("relative overflow-visible bg-transparent", className)}>
       <Image
         src={src}
         alt={alt}
-        fittingType="fill"
-        focalPointX={focalPointX}
-        focalPointY={focalPointY}
-        className="absolute inset-0 h-full w-full"
+        fittingType="fit"
+        className="block h-full w-full object-contain"
       />
     </div>
   );
