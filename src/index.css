@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 41 40% 93%;
+    --foreground: 145 42% 16%;
+    --card: 41 44% 96%;
+    --card-foreground: 145 42% 16%;
+    --popover: 41 44% 97%;
+    --popover-foreground: 145 42% 16%;
+    --primary: 145 42% 16%;
+    --primary-foreground: 41 40% 95%;
+    --secondary: 90 31% 86%;
+    --secondary-foreground: 145 42% 16%;
+    --muted: 90 22% 88%;
+    --muted-foreground: 100 8% 38%;
+    --accent: 343 53% 82%;
+    --accent-foreground: 145 42% 16%;
+    --destructive: 0 58% 42%;
+    --destructive-foreground: 41 40% 96%;
+    --border: 95 14% 79%;
+    --input: 95 14% 76%;
+    --ring: 145 42% 16%;
+    --chart-1: 145 42% 16%;
+    --chart-2: 343 53% 82%;
+    --chart-3: 88 11% 47%;
+    --chart-4: 191 25% 69%;
+    --chart-5: 90 31% 76%;
+    --radius: 0.25rem;
+    --font-heading: "Fraunces", ui-serif, Georgia, serif;
+    --font-body: "Jost", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Fraunces", ui-serif, Georgia, serif;
+    --font-hand: "Caveat", "Segoe Script", cursive;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sidebar-background: 41 40% 95%;
+    --sidebar-foreground: 145 42% 16%;
+    --sidebar-primary: 145 42% 16%;
+    --sidebar-primary-foreground: 41 40% 95%;
+    --sidebar-accent: 90 31% 88%;
+    --sidebar-accent-foreground: 145 42% 16%;
+    --sidebar-border: 95 14% 82%;
+    --sidebar-ring: 145 42% 16%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #e9b8c5;
+    color: #183b27;
+  }
+
+  :focus-visible {
+    outline: 2px solid #183b27;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@layer components {
+  .text-annotation {
+    font-size: 9px;
+    line-height: 1.7;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  .paper-grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.14;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
