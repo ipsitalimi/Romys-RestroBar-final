@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import Photo from "./Photo";
 
@@ -21,14 +22,22 @@ const LAYOUT = [
 
 export default function DrinkEntry({ drink, index }) {
   const layout = LAYOUT[index] ?? LAYOUT[0];
+  const reduce = useReducedMotion();
 
   return (
-    <article className="relative">
+    <motion.article
+      className="relative"
+      style={{ transformOrigin: "left center", transformPerspective: 1200 }}
+      initial={reduce ? false : { opacity: 0, rotateY: 7, x: 18 }}
+      whileInView={reduce ? undefined : { opacity: 1, rotateY: 0, x: 0 }}
+      viewport={{ once: true, margin: "-12%" }}
+      transition={{ duration: 1.05, ease: [0.2, 0.7, 0.2, 1], delay: index * 0.08 }}
+    >
       <div className="relative">
         <Photo src={drink.src} alt={drink.alt} className={layout.frame} />
         <span
           className={cn(
-            "absolute w-[40%] text-[13px] italic leading-[1.35] text-[#183B27]/65",
+            "absolute z-10 w-[40%] rounded-[2px] bg-[#F5F0E5]/65 px-2 py-1 text-[12px] italic leading-[1.35] text-[#183B27]/75 shadow-[0_1px_8px_rgba(24,59,39,0.06)] backdrop-blur-[3px]",
             layout.note
           )}
         >
@@ -41,6 +50,6 @@ export default function DrinkEntry({ drink, index }) {
         </h3>
         <p className="mt-2 text-[12.5px] leading-[1.6] text-[#183B27]/65">{drink.desc}</p>
       </div>
-    </article>
+    </motion.article>
   );
 }
