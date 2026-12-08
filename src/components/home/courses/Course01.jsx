@@ -2,7 +2,7 @@ import Photo from "../Photo";
 
 export default function Course01({ course }) {
   return (
-    <article className="relative border-t border-[#183B27]/12 pt-7 lg:pt-10">
+    <article className="relative border-t border-[#183B27]/12 pt-5 lg:pt-7">
       <div className="flex items-start gap-4 lg:gap-8">
         <span className="font-display text-[clamp(2.4rem,12vw,4.4rem)] font-light leading-[0.8] text-[#E3A9B7]">
           {course.n}
@@ -14,7 +14,7 @@ export default function Course01({ course }) {
           <h3 className="mt-2 font-display text-[clamp(1.5rem,6.6vw,2.2rem)] font-light leading-[1.05] tracking-[-0.02em] text-[#183B27]">
             {course.name}
           </h3>
-          <p className="mt-2.5 max-w-[30ch] text-[13px] leading-[1.85] text-[#183B27]/70">
+          <p className="mt-2 max-w-[30ch] text-[13px] leading-[1.6] text-[#183B27]/70">
             {course.desc}
           </p>
         </div>
@@ -22,7 +22,7 @@ export default function Course01({ course }) {
       <Photo
         src={course.src}
         alt={course.alt}
-        className="ml-auto mt-6 aspect-[4/5] w-[80%] lg:mt-8 lg:w-[44%]"
+        className="ml-auto mt-4 aspect-[4/5] w-[80%] lg:mt-6 lg:w-[44%]"
       />
     </article>
   );
