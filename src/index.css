@@ -30,9 +30,9 @@
     --chart-5: 90 31% 76%;
     --radius: 0.25rem;
     --font-heading: "Fraunces", ui-serif, Georgia, serif;
-    --font-body: "Jost", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Fraunces", ui-serif, Georgia, serif;
     --font-display: "Fraunces", ui-serif, Georgia, serif;
-    --font-hand: "Caveat", "Segoe Script", cursive;
+    --font-hand: "Fraunces", ui-serif, Georgia, serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --sidebar-background: 41 40% 95%;
     --sidebar-foreground: 145 42% 16%;
