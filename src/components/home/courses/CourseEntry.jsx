@@ -28,12 +28,17 @@ export default function CourseEntry({ course, index }) {
         </p>
       </div>
 
-      <div className="col-span-2 sm:col-span-1">
+      <div className="relative col-span-2 sm:col-span-1">
         <Photo
           src={course.src}
           alt={course.alt}
           className="ml-auto aspect-[5/3] w-[88%] sm:w-full"
         />
+        {course.note ? (
+          <span className="absolute bottom-[8%] left-[7%] z-10 max-w-[75%] rounded-[2px] bg-[#F5F0E5]/68 px-2 py-1 text-[11px] italic leading-[1.35] text-[#183B27]/75 shadow-[0_1px_8px_rgba(24,59,39,0.06)] backdrop-blur-[3px]">
+            {course.note}
+          </span>
+        ) : null}
       </div>
     </motion.article>
   );
