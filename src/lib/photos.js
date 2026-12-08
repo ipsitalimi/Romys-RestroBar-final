@@ -1,13 +1,12 @@
 const MEDIA = "https://media.base44.com/images/public/6b17be1170d51964572d6b70";
 
-// The sage-and-blush gingham cloth: the Menu page only.
+// The sage-and-blush gingham cloth: the Menu page only. Keep this separate
+// from the fixed sage homepage canvas and the supplied homepage hero assets.
 export const GINGHAM =
   "https://base44.app/api/apps/6b17be1170d51964572d6b70/files/mp/public/6b17be1170d51964572d6b70/2abb8c2d492399fb5c3fa92e1c218a3f_romys-gingham.png";
 
-// New locally supplied editorial assets. Place these files in /public/images/.
-const LOCAL_IMAGES = "/images";
-
-// One photographic world: 35mm, natural light, sage / cream / blush / terracotta.
+// The 15 generated editorial photographs, each assigned to one distinct
+// location in the homepage or menu. The homepage hero assets live in assets.js.
 export const PHOTOS = {
   dining: `${MEDIA}/fafd84cb713bea44a3289c35dd87f291_generated_image.png`,
   feta: `${MEDIA}/a5fc577d40d88b8afa057f53de878081_generated_image.png`,
@@ -24,6 +23,4 @@ export const PHOTOS = {
   brunch: `${MEDIA}/9eefc32f82f5630aa8e256ab4e379fc5_generated_image.png`,
   dessert: `${MEDIA}/7d785fb7e08e8aac542feadcc6312410_generated_image.png`,
   bar: `${MEDIA}/89057097a77a01b2e01e3ca99e48c6fc_generated_image.png`,
-  dessertCoffee: `${LOCAL_IMAGES}/romys-16-dessert-and-coffee.png`,
-  menuSpecials: `${LOCAL_IMAGES}/romys-17-menu-and-evening-specials.png`,
 };
