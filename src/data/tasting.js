@@ -41,8 +41,8 @@ export const courses = [
     label: "Something sweet",
     name: "Pistachio & Olive Oil Cake",
     desc: "Mascarpone cream, fig and orange blossom.",
-    src: PHOTOS.cake,
-    alt: "Pistachio and olive oil cake with mascarpone cream and fig",
+    src: PHOTOS.dessertCoffee,
+    alt: "A tiramisu-style dessert, pistachio ice cream and espresso on vintage floral china",
   },
 ];
 
