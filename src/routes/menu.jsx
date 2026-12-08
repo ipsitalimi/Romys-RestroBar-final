@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { categories } from "@/data/menu";
 import { GINGHAM } from "@/lib/photos";
@@ -23,6 +24,10 @@ export const Route = createFileRoute("/menu")({
 });
 
 function MenuPage() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, []);
+
   return (
     <div className="relative min-h-screen text-[#183B27]">
       {/* The gingham cloth: the printed menu's paper. */}
