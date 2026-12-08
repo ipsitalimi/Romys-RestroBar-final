@@ -29,11 +29,15 @@ export default function HomeNav() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const goTo = (hash) => {
+  const goTo = (item) => {
     setOpen(false);
-    if (hash && window.location.pathname === "/") {
+    if (item.to === "/menu") {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      return;
+    }
+    if (item.hash && window.location.pathname === "/") {
       window.setTimeout(
-        () => document.getElementById(hash)?.scrollIntoView({ behavior: "smooth", block: "start" }),
+        () => document.getElementById(item.hash)?.scrollIntoView({ behavior: "smooth", block: "start" }),
         60
       );
     }
@@ -96,7 +100,7 @@ export default function HomeNav() {
                     key={item.label}
                     to={item.to}
                     hash={item.hash}
-                    onClick={() => goTo(item.hash)}
+                    onClick={() => goTo(item)}
                     className="border-b border-[#F5F0E5]/15 py-4 font-display text-[clamp(2rem,9vw,3.6rem)] font-light leading-none tracking-[-0.02em] text-[#F5F0E5] transition-colors hover:text-[#E3A9B7]"
                   >
                     {item.label}
